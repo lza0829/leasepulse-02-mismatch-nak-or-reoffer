@@ -112,5 +112,11 @@ def init_schema() -> None:
               detail TEXT NOT NULL,
               at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS mismatch_rule(
+              id INTEGER PRIMARY KEY CHECK(id=1),
+              mode TEXT NOT NULL DEFAULT 'NAK'
+            );
             '''
         )
+        # 不符 Request 口径的唯一真源：默认 NAK 拒授；索址单上的口径钮可拨到「改授」。
+        conn.execute("INSERT OR IGNORE INTO mismatch_rule(id, mode) VALUES (1, 'NAK')")

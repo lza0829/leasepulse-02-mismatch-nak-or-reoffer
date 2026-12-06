@@ -26,6 +26,11 @@ class RequestBody(BaseModel):
     请求IP: str | None = None
 
 
+class CaliberBody(BaseModel):
+    口径: str | None = None
+    mode: str | None = None
+
+
 class RenewBody(BaseModel):
     租约ID: int
     种类: str = "T1"
@@ -62,6 +67,19 @@ def discover(body: DiscoverBody):
 def request_ack(body: RequestBody):
     try:
         return svc.request_ack(body.OfferID, body.请求IP)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@router.get("/索址单/不符口径")
+def mismatch_caliber_get():
+    return svc.get_mismatch_caliber()
+
+
+@router.post("/索址单/不符口径")
+def mismatch_caliber_set(body: CaliberBody):
+    try:
+        return svc.set_mismatch_caliber(body.口径 or body.mode)
     except ValueError as e:
         raise HTTPException(400, str(e))
 

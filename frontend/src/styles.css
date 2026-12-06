@@ -134,8 +134,49 @@ th { color: var(--mint); font-weight: 600; }
   border: 1px solid var(--line);
   color: var(--acid);
 }
+.ip-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mint); }
+
+/* 索址单 · 不符 Request 口径钮 */
+.caliber-panel { border-color: #33452f; background: linear-gradient(160deg, rgba(20,32,24,0.92), rgba(15,22,17,0.92)); }
+.caliber-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.caliber-title { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--acid); margin-bottom: 6px; }
+.caliber-sub { color: var(--muted); font-size: 12.5px; line-height: 1.6; max-width: 70ch; }
+.caliber-badge {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  border: 1px solid var(--line); white-space: nowrap;
+}
+.caliber-badge.nak { background: rgba(255,107,107,0.14); color: var(--danger); border-color: #6b2a2a; }
+.caliber-badge.regrant { background: rgba(61,255,168,0.13); color: var(--mint); border-color: #2a6b4e; }
+.caliber-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.caliber-option {
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left;
+  padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line);
+  background: #0f1611; color: var(--text); font-weight: 400; cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+.caliber-option:hover { border-color: #4a6347; }
+.caliber-option:active { transform: translateY(1px); }
+.caliber-option:disabled { opacity: 0.6; cursor: wait; }
+.caliber-option .co-name { font-size: 15px; font-weight: 800; font-family: var(--display); letter-spacing: 0.02em; }
+.caliber-option .co-desc { font-size: 12px; line-height: 1.55; color: var(--muted); font-weight: 400; }
+.caliber-option.nak .co-name { color: var(--danger); }
+.caliber-option.regrant .co-name { color: var(--mint); }
+.caliber-option.nak.active {
+  border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger) inset, 0 8px 28px rgba(255,107,107,0.12);
+  background: rgba(255,107,107,0.08);
+}
+.caliber-option.regrant.active {
+  border-color: var(--mint); box-shadow: 0 0 0 1px var(--mint) inset, 0 8px 28px rgba(61,255,168,0.12);
+  background: rgba(61,255,168,0.07);
+}
+.caliber-inline { align-self: center; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); }
+.caliber-inline.nak { color: var(--danger); background: rgba(255,107,107,0.1); border-color: #6b2a2a; }
+.caliber-inline.regrant { color: var(--mint); background: rgba(61,255,168,0.1); border-color: #2a6b4e; }
+.nak-filter { max-width: 320px; }
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
   .rail { height: auto; position: relative; }
   .seam-grid { grid-template-columns: 1fr; }
+  .caliber-switch { grid-template-columns: 1fr; }
 }
